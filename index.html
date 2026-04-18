@@ -6,6 +6,7 @@
     <title>Impact of Proprioceptive Training on Chronic Ankle Instability</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         /* Custom Styles & Chart Container Constraints */
         body {
@@ -83,7 +84,7 @@
     <!-- Sidebar Navigation -->
     <nav class="w-full md:w-64 bg-white border-r border-stone-200 p-6 md:fixed md:h-screen md:overflow-y-auto z-10 hidden md:block">
         <div class="mb-8">
-            <div class="text-3xl mb-2 text-teal-700">🦶</div>
+            <div class="text-3xl mb-2 text-teal-700"><i class="fa-solid fa-shoe-prints"></i></div>
             <h1 class="text-xl font-bold text-stone-800 leading-tight">CAI & Proprioception Research</h1>
             <p class="text-sm text-stone-500 mt-2">Comprehensive Interactive Analysis</p>
         </div>
@@ -146,14 +147,14 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="bg-white p-6 rounded-xl border-l-4 border-teal-600 shadow-sm">
-                    <div class="text-2xl mb-3">🦴</div>
+                    <div class="text-2xl mb-3 text-teal-600"><i class="fa-solid fa-bone"></i></div>
                     <h4 class="text-xl font-bold mb-2 text-stone-800">Mechanical Instability (MI)</h4>
                     <p class="text-stone-600 text-sm leading-relaxed">
                         Pathologic laxity, impaired kinematics, and synovial changes. Following a rupture of the Anterior Talofibular Ligament (ATFL) or Calcaneofibular Ligament (CFL), the passive restraint system fails. This allows microscopic subluxations of the talocrural joint during weight-bearing activities.
                     </p>
                 </div>
                 <div class="bg-white p-6 rounded-xl border-l-4 border-stone-800 shadow-sm">
-                    <div class="text-2xl mb-3">🧠</div>
+                    <div class="text-2xl mb-3 text-stone-800"><i class="fa-solid fa-brain"></i></div>
                     <h4 class="text-xl font-bold mb-2 text-stone-800">Functional Instability (FI)</h4>
                     <p class="text-stone-600 text-sm leading-relaxed">
                         Defined by Hertel (2002) as the subjective feeling of ankle giving way resulting from proprioceptive and neuromuscular deficits. Damage to the joint capsule and ligaments destroys embedded mechanoreceptors, severing the afferent sensory feedback loop to the central nervous system.
@@ -208,7 +209,7 @@
                 <div class="border border-stone-200 rounded-xl overflow-hidden bg-white">
                     <button class="w-full text-left px-6 py-4 font-bold text-lg text-stone-800 bg-stone-50 hover:bg-stone-100 transition-colors flex justify-between items-center" onclick="toggleAccordion('phase1')">
                         Phase 1: Static Balance Control
-                        <span id="icon-phase1" class="text-teal-600 transform transition-transform">&#9660;</span>
+                        <i id="icon-phase1" class="fa-solid fa-chevron-down text-teal-600 transform transition-transform"></i>
                     </button>
                     <div id="phase1" class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
                         <div class="py-4 text-stone-600 border-t border-stone-100">
@@ -226,7 +227,7 @@
                 <div class="border border-stone-200 rounded-xl overflow-hidden bg-white">
                     <button class="w-full text-left px-6 py-4 font-bold text-lg text-stone-800 bg-stone-50 hover:bg-stone-100 transition-colors flex justify-between items-center" onclick="toggleAccordion('phase2')">
                         Phase 2: Dynamic Unstable Surfaces
-                        <span id="icon-phase2" class="text-teal-600 transform transition-transform">&#9660;</span>
+                        <i id="icon-phase2" class="fa-solid fa-chevron-down text-teal-600 transform transition-transform"></i>
                     </button>
                     <div id="phase2" class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
                         <div class="py-4 text-stone-600 border-t border-stone-100">
@@ -244,7 +245,7 @@
                 <div class="border border-stone-200 rounded-xl overflow-hidden bg-white">
                     <button class="w-full text-left px-6 py-4 font-bold text-lg text-stone-800 bg-stone-50 hover:bg-stone-100 transition-colors flex justify-between items-center" onclick="toggleAccordion('phase3')">
                         Phase 3: Functional / Plyometric Integration
-                        <span id="icon-phase3" class="text-teal-600 transform transition-transform">&#9660;</span>
+                        <i id="icon-phase3" class="fa-solid fa-chevron-down text-teal-600 transform transition-transform"></i>
                     </button>
                     <div id="phase3" class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
                         <div class="py-4 text-stone-600 border-t border-stone-100">

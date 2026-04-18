@@ -7,12 +7,35 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
     <style>
         /* Custom Styles & Chart Container Constraints */
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: #FAFAF9; /* Warm neutral light background (Stone 50) */
-            color: #292524; /* Dark Stone text */
+            font-family: 'Lora', serif;
+            background-color: #F0EBE1; /* Eye-comfort warm parchment/sepia */
+            color: #3A352F; /* Softer text color to reduce contrast strain */
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Merriweather', serif;
+            color: #2D2A26;
+        }
+
+        /* Section Visibility & Transitions */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .chart-container {
@@ -23,10 +46,11 @@
             margin-right: auto;
             height: 350px;
             max-height: 50vh;
-            background: #ffffff;
+            background: #FAFAF5; /* Match eye-comfort card background */
+            border: 1px solid #DCD7CC;
             border-radius: 0.75rem;
             padding: 1rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
         }
 
         @media (min-width: 768px) {
@@ -82,7 +106,7 @@
     <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 
     <!-- Sidebar Navigation -->
-    <nav class="w-full md:w-64 bg-white border-r border-stone-200 p-6 md:fixed md:h-screen md:overflow-y-auto z-10 hidden md:block">
+    <nav class="w-full md:w-64 bg-[#E6E1D6] border-r border-[#DCD7CC] p-6 md:fixed md:h-screen md:overflow-y-auto z-10 hidden md:block">
         <div class="mb-8">
             <div class="text-3xl mb-2 text-teal-700"><i class="fa-solid fa-shoe-prints"></i></div>
             <h1 class="text-xl font-bold text-stone-800 leading-tight">CAI & Proprioception Research</h1>
@@ -100,9 +124,9 @@
     </nav>
 
     <!-- Mobile Navigation (Sticky Top) -->
-    <nav class="md:hidden sticky top-0 w-full bg-white border-b border-stone-200 p-4 z-20 flex justify-between items-center shadow-sm">
+    <nav class="md:hidden sticky top-0 w-full bg-[#E6E1D6] border-b border-[#DCD7CC] p-4 z-20 flex justify-between items-center shadow-sm">
         <h1 class="text-lg font-bold text-stone-800 truncate">CAI & Proprioception</h1>
-        <select id="mobile-nav" class="bg-stone-100 border border-stone-300 text-stone-700 text-sm rounded-lg focus:ring-teal-500 focus:border-teal-500 block p-2">
+        <select id="mobile-nav" class="bg-[#FAFAF5] border border-[#DCD7CC] text-stone-700 text-sm rounded-lg focus:ring-teal-500 focus:border-teal-500 block p-2">
             <option value="#abstract">1. Abstract & Intro</option>
             <option value="#pathomechanics">2. Pathomechanics</option>
             <option value="#sensorimotor">3. Sensorimotor Control</option>
@@ -117,14 +141,14 @@
     <main class="flex-1 md:ml-64 p-6 md:p-12 lg:p-20 max-w-5xl">
         
         <!-- Section 1: Abstract & Intro -->
-        <section id="abstract" class="mb-24 pt-8">
+        <section id="abstract" class="content-section pt-4">
             <h2 class="text-sm font-bold text-teal-700 tracking-widest uppercase mb-2">Section 1</h2>
             <h3 class="text-4xl font-extrabold text-stone-900 mb-6">The Impact of Proprioceptive Training on Chronic Ankle Instability</h3>
             <p class="text-xl text-stone-600 font-light mb-8 leading-relaxed">
                 A comprehensive examination of how targeted sensorimotor interventions alter balance metrics and functional capacities in patients suffering from recurrent lateral ankle sprains.
             </p>
             
-            <div class="bg-white p-8 rounded-xl shadow-sm border border-stone-200">
+            <div class="bg-[#FAFAF5] p-8 rounded-xl shadow-sm border border-[#DCD7CC]">
                 <h4 class="text-2xl font-bold mb-4 text-stone-800">Abstract</h4>
                 <p class="text-stone-700 mb-4 leading-relaxed">
                     Lateral ankle sprains are among the most common musculoskeletal injuries in both athletic and general populations. While many acute sprains heal without complication, up to 40% of individuals develop <strong>Chronic Ankle Instability (CAI)</strong>, characterized by recurrent "giving way" of the outer side of the ankle.
@@ -136,7 +160,7 @@
         </section>
 
         <!-- Section 2: Pathomechanics -->
-        <section id="pathomechanics" class="mb-24">
+        <section id="pathomechanics" class="content-section pt-4">
             <div class="mb-8">
                 <h2 class="text-sm font-bold text-teal-700 tracking-widest uppercase mb-2">Section 2</h2>
                 <h3 class="text-3xl font-extrabold text-stone-900 mb-4">Pathomechanics & Kinesiology</h3>
@@ -146,14 +170,14 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white p-6 rounded-xl border-l-4 border-teal-600 shadow-sm">
+                <div class="bg-[#FAFAF5] p-6 rounded-xl border-l-4 border-teal-600 shadow-sm">
                     <div class="text-2xl mb-3 text-teal-600"><i class="fa-solid fa-bone"></i></div>
                     <h4 class="text-xl font-bold mb-2 text-stone-800">Mechanical Instability (MI)</h4>
                     <p class="text-stone-600 text-sm leading-relaxed">
                         Pathologic laxity, impaired kinematics, and synovial changes. Following a rupture of the Anterior Talofibular Ligament (ATFL) or Calcaneofibular Ligament (CFL), the passive restraint system fails. This allows microscopic subluxations of the talocrural joint during weight-bearing activities.
                     </p>
                 </div>
-                <div class="bg-white p-6 rounded-xl border-l-4 border-stone-800 shadow-sm">
+                <div class="bg-[#FAFAF5] p-6 rounded-xl border-l-4 border-stone-800 shadow-sm">
                     <div class="text-2xl mb-3 text-stone-800"><i class="fa-solid fa-brain"></i></div>
                     <h4 class="text-xl font-bold mb-2 text-stone-800">Functional Instability (FI)</h4>
                     <p class="text-stone-600 text-sm leading-relaxed">
@@ -162,21 +186,21 @@
                 </div>
             </div>
             
-            <div class="mt-8 bg-stone-100 p-6 rounded-xl border border-stone-200 text-center">
+            <div class="mt-8 bg-[#E6E1D6] p-6 rounded-xl border border-[#DCD7CC] text-center">
                 <p class="text-lg font-medium text-stone-800">CAI = Mechanical Instability + Functional Instability</p>
                 <p class="text-sm text-stone-500 mt-2">The cyclical nature of CAI: Injury &rarr; Deafferentation &rarr; Altered Motor Control &rarr; Recurrent Injury.</p>
             </div>
         </section>
 
         <!-- Section 3: Sensorimotor Control -->
-        <section id="sensorimotor" class="mb-24">
+        <section id="sensorimotor" class="content-section pt-4">
             <h2 class="text-sm font-bold text-teal-700 tracking-widest uppercase mb-2">Section 3</h2>
             <h3 class="text-3xl font-extrabold text-stone-900 mb-4">The Role of Sensorimotor Control</h3>
             <p class="text-stone-600 leading-relaxed mb-6">
                 Proprioception is the unconscious perception of movement and spatial orientation arising from stimuli within the body itself. In a healthy ankle, mechanoreceptors detect stretch and tension, triggering rapid, reflexive muscular contractions (e.g., in the fibularis longus and brevis) to prevent excessive inversion.
             </p>
-            <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
-                <h4 class="font-bold text-lg mb-4 text-stone-800 border-b pb-2">The Afferent-Efferent Disconnect in CAI</h4>
+            <div class="bg-[#FAFAF5] p-6 rounded-xl shadow-sm border border-[#DCD7CC]">
+                <h4 class="font-bold text-lg mb-4 text-stone-800 border-b border-[#DCD7CC] pb-2">The Afferent-Efferent Disconnect in CAI</h4>
                 <ul class="space-y-4 text-stone-700">
                     <li class="flex items-start">
                         <span class="text-teal-600 mr-3 font-bold">1.</span>
@@ -195,7 +219,7 @@
         </section>
 
         <!-- Section 4: Interventions -->
-        <section id="interventions" class="mb-24">
+        <section id="interventions" class="content-section pt-4">
             <div class="mb-8">
                 <h2 class="text-sm font-bold text-teal-700 tracking-widest uppercase mb-2">Section 4</h2>
                 <h3 class="text-3xl font-extrabold text-stone-900 mb-4">Clinical Interventions: Proprioceptive Training</h3>
@@ -206,13 +230,13 @@
 
             <div class="space-y-4">
                 <!-- Phase 1 -->
-                <div class="border border-stone-200 rounded-xl overflow-hidden bg-white">
-                    <button class="w-full text-left px-6 py-4 font-bold text-lg text-stone-800 bg-stone-50 hover:bg-stone-100 transition-colors flex justify-between items-center" onclick="toggleAccordion('phase1')">
+                <div class="border border-[#DCD7CC] rounded-xl overflow-hidden bg-[#FAFAF5]">
+                    <button class="w-full text-left px-6 py-4 font-bold text-lg text-stone-800 bg-[#F0EBE1] hover:bg-[#E6E1D6] transition-colors flex justify-between items-center" onclick="toggleAccordion('phase1')">
                         Phase 1: Static Balance Control
                         <i id="icon-phase1" class="fa-solid fa-chevron-down text-teal-600 transform transition-transform"></i>
                     </button>
                     <div id="phase1" class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                        <div class="py-4 text-stone-600 border-t border-stone-100">
+                        <div class="py-4 text-stone-600 border-t border-[#DCD7CC]">
                             <p class="mb-2"><strong>Goal:</strong> Restore basic joint position sense and baseline stability.</p>
                             <ul class="list-disc pl-5 space-y-1">
                                 <li>Single-leg stance on firm ground (Eyes Open &rarr; Eyes Closed).</li>
@@ -224,13 +248,13 @@
                 </div>
 
                 <!-- Phase 2 -->
-                <div class="border border-stone-200 rounded-xl overflow-hidden bg-white">
-                    <button class="w-full text-left px-6 py-4 font-bold text-lg text-stone-800 bg-stone-50 hover:bg-stone-100 transition-colors flex justify-between items-center" onclick="toggleAccordion('phase2')">
+                <div class="border border-[#DCD7CC] rounded-xl overflow-hidden bg-[#FAFAF5]">
+                    <button class="w-full text-left px-6 py-4 font-bold text-lg text-stone-800 bg-[#F0EBE1] hover:bg-[#E6E1D6] transition-colors flex justify-between items-center" onclick="toggleAccordion('phase2')">
                         Phase 2: Dynamic Unstable Surfaces
                         <i id="icon-phase2" class="fa-solid fa-chevron-down text-teal-600 transform transition-transform"></i>
                     </button>
                     <div id="phase2" class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                        <div class="py-4 text-stone-600 border-t border-stone-100">
+                        <div class="py-4 text-stone-600 border-t border-[#DCD7CC]">
                             <p class="mb-2"><strong>Goal:</strong> Force rapid muscular adaptations to unpredictable environmental changes.</p>
                             <ul class="list-disc pl-5 space-y-1">
                                 <li>Wobble board multi-directional tilts.</li>
@@ -242,13 +266,13 @@
                 </div>
 
                 <!-- Phase 3 -->
-                <div class="border border-stone-200 rounded-xl overflow-hidden bg-white">
-                    <button class="w-full text-left px-6 py-4 font-bold text-lg text-stone-800 bg-stone-50 hover:bg-stone-100 transition-colors flex justify-between items-center" onclick="toggleAccordion('phase3')">
+                <div class="border border-[#DCD7CC] rounded-xl overflow-hidden bg-[#FAFAF5]">
+                    <button class="w-full text-left px-6 py-4 font-bold text-lg text-stone-800 bg-[#F0EBE1] hover:bg-[#E6E1D6] transition-colors flex justify-between items-center" onclick="toggleAccordion('phase3')">
                         Phase 3: Functional / Plyometric Integration
                         <i id="icon-phase3" class="fa-solid fa-chevron-down text-teal-600 transform transition-transform"></i>
                     </button>
                     <div id="phase3" class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                        <div class="py-4 text-stone-600 border-t border-stone-100">
+                        <div class="py-4 text-stone-600 border-t border-[#DCD7CC]">
                             <p class="mb-2"><strong>Goal:</strong> Prepare the ankle for high-stress activities and sports.</p>
                             <ul class="list-disc pl-5 space-y-1">
                                 <li>Multi-directional hopping and landing stabilization.</li>
@@ -262,7 +286,7 @@
         </section>
 
         <!-- Section 5: Outcomes - Balance -->
-        <section id="outcomes-balance" class="mb-24">
+        <section id="outcomes-balance" class="content-section pt-4">
             <div class="mb-8">
                 <h2 class="text-sm font-bold text-teal-700 tracking-widest uppercase mb-2">Section 5</h2>
                 <h3 class="text-3xl font-extrabold text-stone-900 mb-4">Quantitative Outcomes: Dynamic Balance</h3>
@@ -272,7 +296,7 @@
             </div>
 
             <!-- Interactive Chart Section -->
-            <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+            <div class="bg-[#FAFAF5] p-6 rounded-xl border border-[#DCD7CC] shadow-sm">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
                     <div>
                         <h4 class="text-xl font-bold text-stone-800">SEBT Reach Distances (% Leg Length)</h4>
@@ -293,7 +317,7 @@
         </section>
 
         <!-- Section 6: Outcomes - Function -->
-        <section id="outcomes-function" class="mb-24">
+        <section id="outcomes-function" class="content-section pt-4">
             <div class="mb-8">
                 <h2 class="text-sm font-bold text-teal-700 tracking-widest uppercase mb-2">Section 6</h2>
                 <h3 class="text-3xl font-extrabold text-stone-900 mb-4">Qualitative Outcomes: Functional Ability</h3>
@@ -303,7 +327,7 @@
             </div>
 
             <!-- Interactive Chart Section -->
-            <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+            <div class="bg-[#FAFAF5] p-6 rounded-xl border border-[#DCD7CC] shadow-sm">
                 <div class="mb-6">
                     <h4 class="text-xl font-bold text-stone-800">FAAM Score Trajectory</h4>
                     <p class="text-sm text-stone-500">Tracking self-reported functional capacity throughout intervention.</p>
@@ -320,7 +344,7 @@
         </section>
 
         <!-- Section 7: Conclusion & References -->
-        <section id="conclusion" class="mb-12">
+        <section id="conclusion" class="content-section pt-4 pb-12">
             <h2 class="text-sm font-bold text-teal-700 tracking-widest uppercase mb-2">Section 7</h2>
             <h3 class="text-3xl font-extrabold text-stone-900 mb-4">Conclusion & Clinical Guidelines</h3>
             
@@ -359,38 +383,58 @@
 
     <!-- JavaScript Logic -->
     <script>
-        // --- Navigation Logic & Scrollspy ---
+        // --- Navigation Logic (Tabbed SPA) ---
         const navLinks = document.querySelectorAll('.nav-link');
-        const sections = document.querySelectorAll('section');
+        const sections = document.querySelectorAll('.content-section');
         const mobileNavSelect = document.getElementById('mobile-nav');
 
-        // Smooth scroll for mobile dropdown
-        mobileNavSelect.addEventListener('change', (e) => {
-            const targetId = e.target.value.substring(1);
-            document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
-        });
-
-        // Highlight active nav item on scroll
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                // Add an offset to trigger earlier when scrolling down
-                if (pageYOffset >= (sectionTop - 150)) {
-                    current = section.getAttribute('id');
-                }
-            });
-
+        function showSection(targetId) {
+            // Hide all sections
+            sections.forEach(sec => sec.classList.remove('active'));
+            
+            // Show the target section
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            
+            // Update sidebar active state
             navLinks.forEach(link => {
                 link.classList.remove('active');
-                if (link.getAttribute('href').includes(current)) {
+                if (link.getAttribute('href') === '#' + targetId) {
                     link.classList.add('active');
                 }
             });
             
-            if(current) {
-                mobileNavSelect.value = `#${current}`;
+            // Update mobile dropdown
+            mobileNavSelect.value = '#' + targetId;
+            
+            // Scroll to the top of the content area smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add click events to sidebar links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                showSection(targetId);
+            });
+        });
+
+        // Mobile dropdown event
+        mobileNavSelect.addEventListener('change', (e) => {
+            const targetId = e.target.value.substring(1);
+            showSection(targetId);
+        });
+
+        // Setup the initial state on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.substring(1);
+            if(hash && document.getElementById(hash)) {
+                showSection(hash);
+            } else {
+                showSection('abstract'); // Default open section
             }
         });
 
@@ -416,7 +460,7 @@
         // --- Chart.js Implementations ---
 
         // Chart Global defaults
-        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.font.family = "'Lora', serif";
         Chart.defaults.color = '#78716c'; // stone-500
         Chart.defaults.scale.grid.color = '#f5f5f4'; // stone-100
 
